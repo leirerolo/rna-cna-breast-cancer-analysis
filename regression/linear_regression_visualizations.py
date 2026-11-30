@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 # ==================================================================================
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
-FIGURES = ROOT / "figures"
+FIGURES = ROOT / RESULTS / "figures"
 FIGURES.mkdir(exist_ok=True)
 
 PREDICTIONS_FILE = RESULTS / "linear_regression_predictions.csv"
