@@ -36,7 +36,7 @@ y_test = clinical["SUBTYPE"][~is_train]
 datasets = {"RNA": rna, "CNA": cna_disc, "RNA+CNA": rna_cna}
 
 #=================================================================================================================================
-# model loagind and predicting for the same patients
+# model loading and predicting for the same patients
 #=================================================================================================================================
 
 sys.path.insert(0, str(ROOT / "Preprocessing"))
