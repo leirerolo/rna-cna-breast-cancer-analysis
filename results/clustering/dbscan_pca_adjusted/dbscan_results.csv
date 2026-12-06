@@ -1,0 +1,3 @@
+modality,selection_status,search_candidates,pca_components,explained_variance_ratio,eps,min_samples,n_clusters,n_noise,noise_fraction,cluster_sizes,largest_cluster_fraction_assigned,smallest_cluster,silhouette_assigned,calinski_harabasz_assigned,davies_bouldin_assigned,ari_vs_pam50_assigned_descriptive
+RNA,selected,33,20.0,0.44601528961751336,60.81092,10.0,2.0,402.0,0.4253968253968254,"{np.int64(0): np.int64(488), np.int64(1): np.int64(55)}",0.8987108655616943,55.0,0.303347329527652,110.4620072983288,1.2436063136238418,0.340498892229685
+CNA,no_eligible_configuration,33,,,,,,,,,,,,,,
