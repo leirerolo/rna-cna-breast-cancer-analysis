@@ -1,0 +1,73 @@
+
+================================================================================
+RNA: 20511 variables, 945 samples  [2s]
+PCA: PC1 10.6% | PC2 8.0%
+
+--- RNA: k = 2 ---  [10s]
+Cluster sizes: {0: 785, 1: 160}
+Silhouette: 0.143 | Calinski-Harabasz: 63.6 | Davies-Bouldin: 2.970
+ARI with PAM50 (descriptive only): 0.346
+k2            0    1
+SUBTYPE             
+BRCA_Basal   12  159
+BRCA_Her2    78    0
+BRCA_LumA   499    0
+BRCA_LumB   196    1
+
+--- RNA: k = 3 ---  [16s]
+Cluster sizes: {0: 657, 1: 160, 2: 128}
+Silhouette: 0.096 | Calinski-Harabasz: 54.1 | Davies-Bouldin: 3.045
+ARI with PAM50 (descriptive only): 0.304
+k3            0    1   2
+SUBTYPE                 
+BRCA_Basal   12  159   0
+BRCA_Her2    56    0  22
+BRCA_LumA   419    0  80
+BRCA_LumB   170    1  26
+
+================================================================================
+CNA: 25087 variables, 945 samples  [16s]
+PCA: PC1 9.0% | PC2 7.4%
+
+--- CNA: k = 2 ---  [23s]
+Cluster sizes: {0: 612, 1: 333}
+Silhouette: 0.110 | Calinski-Harabasz: 39.5 | Davies-Bouldin: 4.592
+ARI with PAM50 (descriptive only): 0.114
+k2            0    1
+SUBTYPE             
+BRCA_Basal  162    9
+BRCA_Her2    44   34
+BRCA_LumA   358  141
+BRCA_LumB    48  149
+
+--- CNA: k = 3 ---  [29s]
+Cluster sizes: {0: 502, 1: 333, 2: 110}
+Silhouette: 0.102 | Calinski-Harabasz: 37.5 | Davies-Bouldin: 3.987
+ARI with PAM50 (descriptive only): 0.252
+k3            0    1    2
+SUBTYPE                  
+BRCA_Basal   56    9  106
+BRCA_Her2    42   34    2
+BRCA_LumA   358  141    0
+BRCA_LumB    46  149    2
+
+================================================================================
+RNA vs CNA clusterings (cluster numbers are arbitrary: use ARI / contingency)
+
+k = 2: ARI(RNA, CNA) = -0.040 (bootstrap 95% CI: -0.056 to -0.022) | AMI = 0.088
+CNA cluster    0    1
+RNA cluster          
+0            461  324
+1            151    9
+
+k = 3: ARI(RNA, CNA) = 0.176 (bootstrap 95% CI: 0.144 to 0.210) | AMI = 0.235
+CNA cluster    0    1    2
+RNA cluster               
+0            381  269    7
+1             49    9  102
+2             72   55    1
+
+Done in 33s
+Results saved in: C:\IZARO\ML\PROYECTO\rna-cna-breast-cancer-analysis\results\clustering
+Figures saved in: C:\IZARO\ML\PROYECTO\rna-cna-breast-cancer-analysis\results\figures\clustering
+Models saved in: C:\IZARO\ML\PROYECTO\rna-cna-breast-cancer-analysis\models\clustering
