@@ -1,0 +1,47 @@
+
+================================================================================
+Sensitivity K-Means vs Hierarchical (k = 2)
+K-Means discordant:      358 / 945 (37.9%)
+Hierarchical discordant: 470 / 945 (49.7%)
+Agreement on who is discordant: 28.7% | ARI = 0.181 | AMI = 0.149
+hier_disc_k2      0    1
+kmeans_disc_k2          
+0               194  393
+1               281   77
+
+================================================================================
+Sensitivity K-Means vs Hierarchical (k = 3)
+K-Means discordant:      544 / 945 (57.6%)
+Hierarchical discordant: 407 / 945 (43.1%)
+Agreement on who is discordant: 60.1% | ARI = 0.039 | AMI = 0.038
+hier_disc_k3      0    1
+kmeans_disc_k3          
+0               281  120
+1               257  287
+
+================================================================================
+COX PROPORTIONAL HAZARDS SUMMARY (HR: discordant vs concordant)
+ analysis       method  k endpoint  adjusted  n_patients  n_events       HR  HR_ci_lower  HR_ci_upper  p_value
+  primary      K-Means  2       OS      True         915       118 0.545412     0.350264     0.849284 0.007297
+secondary      K-Means  2       OS     False         933       125 0.755119     0.513942     1.109472 0.152492
+secondary      K-Means  2      PFS      True         914       116 0.589172     0.379226     0.915348 0.018601
+secondary      K-Means  3       OS     False         933       125 0.981082     0.689793     1.395379 0.915373
+secondary      K-Means  3       OS      True         915       118 0.755866     0.518592     1.101699 0.145366
+secondary      K-Means  3      PFS      True         914       116 1.086669     0.744302     1.586519 0.666842
+secondary Hierarchical  2       OS     False         933       125 0.743961     0.522004     1.060294 0.101818
+secondary Hierarchical  2       OS      True         915       118 0.767491     0.490644     1.200549 0.246349
+secondary Hierarchical  2      PFS      True         914       116 0.891483     0.570368     1.393382 0.614180
+secondary Hierarchical  3       OS     False         933       125 0.964909     0.676501     1.376273 0.843700
+secondary Hierarchical  3       OS      True         915       118 0.882707     0.593632     1.312550 0.537660
+secondary Hierarchical  3      PFS      True         914       116 0.853198     0.572028     1.272572 0.436387
+
+================================================================================
+Proportional hazards test, primary model (small p = possible violation)
+                    test_statistic         p  -log2(p)
+AGE_10Y                   0.008200  0.927847  0.108041
+STAGE_GROUP_II            0.203211  0.652141  0.616743
+STAGE_GROUP_III-IV        3.180606  0.074517  3.746285
+kmeans_disc_k2            0.094171  0.758940  0.397943
+
+Done in 1s
+Results saved in: C:\IZARO\ML\PROYECTO\rna-cna-breast-cancer-analysis\results\clustering
