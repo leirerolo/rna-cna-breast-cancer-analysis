@@ -1,17 +1,18 @@
 """
-INTERPRETABILITY (regression): best regression model = Ridge on RNA
-(test RMSE 0.467, R2 0.352; lowest RMSE of the six regression models, also in CV).
+INTERPRETABILITY (regression): 
+Done in the best regression model -> Ridge on RNA (test RMSE 0.467, R2 0.352)
 
-Ridge is linear in the standardised expression z:  prediction = intercept + coef . z.
-  - Model internals (intrinsic): the coefficients (effect on log1p(TMB) per SD of expression).
-  - SHAP (post hoc, local): for a linear model the exact Shapley value of gene j is
-    coef_j * (z_j - mean_j) (weight x centred value). Checked against shap.LinearExplainer.
-Global importance = mean |SHAP| over the test patients. Background = training mean.
-Because TMB differs between subtypes, the script also checks whether the model only
-recognises the subtype (within-subtype correlation). Effects describe the MODEL, not causal biology.
+Score is linear in the standardized expression z: prediction = intercept + coef . z
+  - model internals (intrinsic): the coefficients (effect on log1p(TMB) per SD of expression)
+  - SHAP: for a linear model the exact Shapley value of gene j is
+    coef_j * (z_j - mean_j) (weight x centred value)
 
-Outputs: results/interpretability/ridge_RNA_genes.csv
-         results/figures/interpretability/ridge_RNA_shap.png
+Global importance = mean |SHAP| over the test patients 
+Background = training mean
+
+- as TMB differs between subtypes, the script also checks whether the model only
+recognises the subtype (within-subtype correlation)
+- effects describe the MODEL, not causal biology
 """
 from pathlib import Path
 import sys
@@ -19,13 +20,13 @@ import joblib
 import numpy as np
 import pandas as pd
 import matplotlib
-matplotlib.use("Agg")   # no window: it only writes image files
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "Preprocessing"))
-import filters  # noqa: F401  (needed to load the saved pipeline)
+import filters
 from regression_data import load_regression_data, regression_metrics
 
 P = ROOT / "data" / "processed"
@@ -35,23 +36,23 @@ FIGS = ROOT / "results" / "figures" / "interpretability"
 for folder in (OUT, FIGS):
     folder.mkdir(parents=True, exist_ok=True)
 
-MODEL_FILE = MODELS / "ridge_regression_RNA.joblib"   # saved by ridge_regression.py
+MODEL_FILE = MODELS / "ridge_regression_RNA.joblib"
 N_TABLE = 30
 N_PLOT = 15
 
 
 def feature_names(pre, columns):
-    """Gene names that survive the preprocessing steps (filters keep a mask_, scalers keep all)."""
+    #gene names that survive the preprocessing steps
     names = np.asarray(columns)
     for _, step in pre.steps:
-        if step is None or isinstance(step, str):          # "passthrough"
+        if step is None or isinstance(step, str):
             continue
         if hasattr(step, "mask_"):
             names = names[step.mask_]
         elif hasattr(step, "get_support"):
             names = names[step.get_support()]
         elif step.__class__.__name__ in ("StandardScaler", "RobustScaler", "MinMaxScaler",
-                                         "FunctionTransformer"):   # same genes, only rescaled/cast
+                                         "FunctionTransformer"):
             continue
         else:
             raise ValueError(f"Cannot recover gene names through the step {step!r}")
@@ -78,7 +79,7 @@ if not hasattr(final, "coef_"):
 names = feature_names(pre, X.columns)
 coef = np.ravel(final.coef_)
 intercept = float(np.ravel(final.intercept_)[0])
-Z_train = pre.transform(X_train).astype(np.float64)   # the pipeline casts to float32
+Z_train = pre.transform(X_train).astype(np.float64)
 Z_test = pre.transform(X_test).astype(np.float64)
 assert Z_test.shape[1] == len(names) == len(coef)
 
@@ -88,11 +89,12 @@ print(f"Genes entering the model: {len(names)} | test patients: {len(Z_test)}")
 print(f"Test RMSE {metrics['rmse']:.3f} | R2 {metrics['r2']:.3f} | Spearman {metrics['spearman']:.3f} "
       f"(reported: 0.467 / 0.352 / 0.638)")
 
+
 # ==================================================================================
 # SHAP (exact for a linear model)
 # ==================================================================================
 background = Z_train.mean(axis=0)
-phi = coef * (Z_test - background)                    # test patients x genes
+phi = coef * (Z_test - background) #test patients x genes
 base_value = intercept + coef @ background
 max_error = float(np.abs(base_value + phi.sum(axis=1) - pred).max())
 assert max_error < 1e-3, \
@@ -105,7 +107,7 @@ order = np.argsort(-importance)
 cumulative = np.cumsum(importance[order]) / importance.sum()
 
 def share(n):
-    """Share of the total mean |SHAP| carried by the n most important genes."""
+    #share of the total mean |SHAP| carried by the n most important genes
     return cumulative[min(n, len(cumulative)) - 1]
 
 
@@ -132,6 +134,7 @@ table = pd.DataFrame({
 })
 table.to_csv(OUT / "ridge_RNA_genes.csv", index=False)
 
+
 # ==================================================================================
 # DOES THE MODEL ONLY RECOGNISE THE SUBTYPE?
 # ==================================================================================
@@ -142,6 +145,7 @@ for name in sorted(st.unique()):
     rho = spearmanr(y_test[mask], pred[mask])[0] if mask.sum() >= 10 else float("nan")
     print(f"  {name:<11s} {int(mask.sum()):4d} | {y_test[mask].mean():.3f} | {pred[mask].mean():.3f} | "
           f"{rho:+.3f}" + ("   (n < 10: not computed)" if mask.sum() < 10 else ""))
+
 
 # ==================================================================================
 # FIGURE: SHAP summary of the top genes + cumulative share of importance
@@ -154,6 +158,7 @@ top = order[:n_plot]
 for y_pos, g in enumerate(top[::-1]):
     ax1.scatter(phi[:, g], y_pos + rng.normal(0, 0.07, len(phi)), c=np.clip(Z_test[:, g], -2, 2),
                 cmap="coolwarm", vmin=-2, vmax=2, s=10, alpha=0.8)
+
 ax1.set_yticks(range(n_plot))
 ax1.set_yticklabels(names[top[::-1]])
 ax1.axvline(0, color="grey", lw=0.8)
