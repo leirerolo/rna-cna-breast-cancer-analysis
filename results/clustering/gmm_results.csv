@@ -1,0 +1,9 @@
+modality,k,covariance_type,n_samples,n_features,n_init,reg_covar,random_state,n_iter,converged,bic,selected_for_k
+RNA,2,diag,945,20511,5,1e-06,42,7,True,48348241.35761888,True
+RNA,2,spherical,945,20511,5,1e-06,42,20,True,52951726.62595885,False
+RNA,3,diag,945,20511,5,1e-06,42,12,True,47009321.480905086,True
+RNA,3,spherical,945,20511,5,1e-06,42,37,True,52202588.68725774,False
+CNA,2,diag,945,25087,5,1e-06,42,17,True,10828164.186216615,True
+CNA,2,spherical,945,25087,5,1e-06,42,16,True,17716803.9060943,False
+CNA,3,diag,945,25087,5,1e-06,42,24,True,7686722.0377428895,True
+CNA,3,spherical,945,25087,5,1e-06,42,27,True,15765859.086399661,False
